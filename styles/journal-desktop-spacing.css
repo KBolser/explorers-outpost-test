@@ -1,0 +1,2 @@
+/* Desktop journal: give the right-hand page a comfortable outer margin. */
+@media (min-width:701px){.book .page.right{padding-right:36px;margin-bottom:48px;padding-bottom:32px;}}

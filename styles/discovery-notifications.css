@@ -1,0 +1,3 @@
+
+#duckDiscoveryToast{position:fixed;bottom:110px;right:18px;z-index:1000;max-width:min(300px,85vw);padding:15px 22px;background:#efdbb5;color:#59432d;border:1px solid #a98b61;box-shadow:2px 4px 12px #0004;font:18px Kalam,cursive;pointer-events:none;transform:rotate(-1deg)}
+#duckDiscoveryToast[hidden]{display:none}#duckDiscoveryToast strong{display:block;color:#526344;font-size:22px}

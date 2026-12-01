@@ -1,0 +1,14 @@
+
+.passport-stamps{margin:17px 0 12px;padding:15px 13px;border:1px solid #a58a63;border-radius:11px;background:linear-gradient(135deg,#f9edce,#e8d4aa);color:#4d3927;text-align:center}
+.passport-stamps h3{font:700 27px Caveat,cursive;margin:0 0 5px}
+.passport-stamps p{font:14px Kalam,cursive;margin:3px 0 10px}
+.stamp-art{position:relative;margin:8px auto;width:125px;height:125px;border:3px dashed #98684c;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#91644c;transform:rotate(-10deg);opacity:.5;transition:transform .45s,opacity .45s}
+.stamp-art.claimed{opacity:1;transform:rotate(-9deg);border:4px double #8c4e42;color:#8c4e42;box-shadow:inset 0 0 0 5px #ead4aa,inset 0 0 0 7px #8c4e42}
+.stamp-art svg{width:75px;height:54px}
+.stamp-art b{font:700 17px Caveat,cursive;letter-spacing:1px}
+.stamp-art small{font:11px Kalam,cursive}
+.stamp-art:not(.claimed) svg{filter:grayscale(1)}
+.stamp-press{background:#4c4934;color:#fff2d4;border:1px solid #ae9265;border-radius:8px;padding:9px 19px;font:700 17px Kalam,cursive;cursor:pointer}
+.stamp-press:disabled{opacity:.55;cursor:default}
+.stamp-press:not(:disabled):hover{background:#665a3e}
+.stamp-status{font:13px Kalam,cursive;min-height:18px;margin-top:6px}

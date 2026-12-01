@@ -1,0 +1,48 @@
+
+/* Paper slips, not UI buttons. Fully opaque backing prevents writing from showing through. */
+.book .page.right .tabs{
+ position:sticky!important;top:0!important;z-index:30!important;
+ display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;
+ padding:15px 8px 17px!important;margin:0 -8px 15px!important;
+ background:#f0ddb9!important;
+ border-bottom:1px solid #b89b73;
+ box-shadow:0 9px 10px -8px #6b4b2f80;
+ isolation:isolate;
+}
+.book .page.right .tabs::before{
+ content:'';position:absolute;z-index:-1;
+ inset:-30px -16px 0;background:#f0ddb9;
+ pointer-events:none;
+}
+.book .page.right .tab,
+.book .page.right .tab:nth-child(n){
+ appearance:none;border:0!important;border-radius:0!important;
+ box-shadow:none!important;text-shadow:none!important;
+ color:#654b35!important;
+ background:#e6cda1!important;
+ padding:10px 9px 8px!important;
+ font:500 19px/1.15 Caveat,cursive!important;
+ letter-spacing:.15px;
+ clip-path:polygon(0 4%,12% 0,29% 3%,45% 0,64% 3%,83% 0,100% 5%,98% 94%,80% 100%,62% 97%,42% 100%,20% 96%,2% 100%);
+ transform:rotate(-2deg)!important;
+ transition:transform .15s ease,background .15s ease;
+}
+.book .page.right .tab:nth-child(2){background:#e9d5b2!important;transform:rotate(1deg)!important}
+.book .page.right .tab:nth-child(3){background:#ddd0ae!important;transform:rotate(-1deg)!important}
+.book .page.right .tab:nth-child(4){background:#ebd7b4!important;transform:rotate(1.5deg)!important}
+.book .page.right .tab:hover{transform:translateY(-3px) rotate(0deg)!important}
+.book .page.right .tab[aria-selected="true"]{
+ background:#c2c7a7!important;color:#384e3c!important;
+ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;
+ transform:translateY(-2px) rotate(-1deg)!important;
+}
+.book .page.right .tab[aria-selected="true"]::after{content:'❧';font:12px Georgia,serif;margin-left:3px}
+@media(max-width:700px){
+ .book .page.right .tabs{
+  top:0!important;z-index:35!important;gap:2px;
+  padding:13px 4px 15px!important;margin:0 -5px 14px!important;
+ }
+ .book .page.right .tab,.book .page.right .tab:nth-child(n){
+  font-size:clamp(15px,3.7vw,19px)!important;padding:9px 5px 8px!important;
+ }
+}
