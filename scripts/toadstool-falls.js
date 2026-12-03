@@ -1,0 +1,10 @@
+
+(function(){
+ const notice=document.getElementById('toadNotice'),section=document.getElementById('toadStampSection'),art=document.getElementById('toadStamp'),button=document.getElementById('pressToadStamp');let inside=false,timer;
+ function update(){const known=!!window.explorerWelcomes.get().toadstool;section.hidden=!known;art.classList.toggle('claimed',toadStamped);document.getElementById('toadSeal').textContent=toadStamped?'CHARTED':'UNSTAMPED';button.disabled=!known||toadStamped;button.textContent=toadStamped?'Stamp Collected':'Press Stamp';document.getElementById('toadStampStatus').textContent=toadStamped?'A little piece of Toadstool Falls travels with you.':'A stamp is waiting for you!';if(document.querySelector('.tab[data-section="worlds"]')?.getAttribute('aria-selected')==='true')showSection('worlds');}
+ window.addEventListener('toad-changed',update);update();
+ button.onclick=()=>{if(button.disabled)return;toadStamped=true;if(window.explorerCloudActive)window.saveExplorerProgress?.();else outpostSession.setItem('toad-stamp','true');update();art.animate([{transform:'rotate(-10deg) scale(1.35)',opacity:.4},{transform:'rotate(-9deg) scale(1)',opacity:1}],{duration:480});};
+ function welcome(){if(inside&&window.explorerWelcomes.claim('toadstool')){document.getElementById('bellwetherNotice').hidden=true;notice.hidden=false;clearTimeout(timer);timer=setTimeout(()=>notice.hidden=true,8000);update();}}
+ setInterval(welcome,500);
+ if(window.EndlessPaper)EndlessPaper.onLoad(iframe=>{if(iframe.parentElement?.id!=='world')return;EndlessPaper.onBookmarkNearby({name:'Toadstool Falls'},bookmarks=>{const m=bookmarks?.find(b=>b.name==='Toadstool Falls');const z=Number(m?.zoomFactor),v=m?.intersectionInfo?.visibleBookmarkRatio;inside=!!m&&Number.isFinite(z)&&z<=4&&v>=0.08;if(!inside)notice.hidden=true;welcome();if(outpostTesting){let d=document.getElementById('toadDiag');if(!d){d=document.createElement('div');d.id='toadDiag';document.querySelector('details:has(#testLaundry1)')?.append(d);}d.textContent='Toadstool Falls · zoom '+(Number.isFinite(z)?z.toFixed(2):'—')+' · visibility '+Math.round((v||0)*100)+'%';}},iframe);});
+})();
