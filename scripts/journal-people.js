@@ -1,4 +1,3 @@
-const characterCatalog=[{id:'nina',name:'Captain Nina',occupation:'Cargo blimp pilot',home:'Bellwether',encounters:[{id:'nina-001',bookmark:'Captain Nina 001',title:'I. The Woman at the Helm',place:'Bellwether',maxZoom:8.5,minVisibility:0.85,paragraphs:["I spotted a rather impressive blimp above Bellwether today, piloted by a woman who introduced herself as Captain Nina.","She makes her living hauling cargo from one place to another, though I suspect she spends considerably more time in the air than she does on solid ground.","When I asked where she was headed next, she rattled off a list of deliveries so lengthy that I grew tired simply listening.","I asked when she intended to rest.","She laughed.","I rather suspect that was her answer.","— A fellow traveler"]}]}];
 const characterKey='outpost-character-encounters-v1';
 const validEncounters=new Set(characterCatalog.flatMap(c=>c.encounters.map(e=>e.id)));
 let characterProgress=[];
